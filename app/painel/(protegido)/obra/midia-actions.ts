@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { exigirAdmin } from "@/lib/painel-auth";
+import { ehCategoriaFoto } from "@/lib/categoriasFoto";
 
 export type EstadoMidia = { ok: boolean; mensagem: string } | null;
 
@@ -100,6 +101,33 @@ export async function atualizarMidia(
   }
 
   revalidarMidia(tipo);
+  return { ok: true, mensagem: "Salvo." };
+}
+
+export async function definirCategoriaFoto(
+  id: string,
+  categoria: string,
+): Promise<{ ok: boolean; mensagem: string }> {
+  const guarda = await exigirAdmin();
+  if (!guarda.ok) return guarda;
+
+  if (categoria && !ehCategoriaFoto(categoria)) {
+    return { ok: false, mensagem: "Categoria inválida." };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("acervo_midia")
+    .update({ categoria: categoria || null })
+    .eq("id", id)
+    .eq("tipo", "foto")
+    .select("id");
+
+  if (error || !data?.length) {
+    return { ok: false, mensagem: "Erro ao salvar." };
+  }
+
+  revalidarMidia("foto");
   return { ok: true, mensagem: "Salvo." };
 }
 

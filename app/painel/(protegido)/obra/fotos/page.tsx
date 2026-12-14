@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { SeletorCategoriaFoto } from "@/components/painel/SeletorCategoriaFoto";
 
 export default async function FotosPainelPage() {
   const supabase = await createClient();
@@ -29,23 +30,30 @@ export default async function FotosPainelPage() {
           <p className="meta text-chumbo-lt">Nenhuma foto ainda.</p>
         )}
         {(fotos ?? []).map((foto) => (
-          <Link
+          <div
             key={foto.id}
-            href={`/painel/obra/fotos/${foto.id}`}
-            className="flex items-center justify-between border border-borda p-6 hover:border-lacre"
+            className="flex flex-wrap items-center justify-between gap-4 border border-borda p-6 hover:border-lacre"
           >
-            <div>
+            <Link
+              href={`/painel/obra/fotos/${foto.id}`}
+              className="min-w-0 flex-1 basis-64"
+            >
               <p className="meta text-chumbo-lt">
                 {foto.credito ?? "sem crédito"}
               </p>
               <p className="mt-1 font-display text-xl text-ink">
                 {foto.titulo}
               </p>
-            </div>
+            </Link>
+            <SeletorCategoriaFoto
+              id={foto.id}
+              titulo={foto.titulo}
+              inicial={foto.categoria ?? ""}
+            />
             <span className="meta text-chumbo-lt">
               {foto.publicado ? "Publicada" : "Rascunho"}
             </span>
-          </Link>
+          </div>
         ))}
       </div>
     </div>

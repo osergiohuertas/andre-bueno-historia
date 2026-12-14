@@ -6,6 +6,7 @@ import type { Database } from "@/types/supabase";
 import type { CategoriaVideo } from "@/lib/obra";
 import { FORMATOS_IMAGEM_ACEITOS, TAMANHO_MAXIMO_MB } from "@/lib/uploadConfig";
 import { SeletorCoordenadas } from "@/components/painel/SeletorCoordenadas";
+import { CATEGORIAS_FOTO } from "@/lib/categoriasFoto";
 import { enviarArquivo } from "@/lib/enviarArquivo";
 
 type Midia = Database["public"]["Tables"]["acervo_midia"]["Row"];
@@ -156,6 +157,26 @@ export function FormularioMidia({
                 className="mt-3 aspect-video w-full max-w-xs border border-borda object-cover"
               />
             )}
+          </div>
+
+          <div>
+            <p className="meta mb-2 text-chumbo-lt">Categoria</p>
+            <div className="flex flex-wrap gap-4">
+              {[...CATEGORIAS_FOTO, { id: "", label: "Sem categoria" }].map((c) => (
+                <label key={c.id} className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="categoria"
+                    value={c.id}
+                    defaultChecked={(midia?.categoria ?? "") === c.id}
+                  />
+                  <span className="text-ink">{c.label}</span>
+                </label>
+              ))}
+            </div>
+            <p className="mt-1 font-serif text-xs text-chumbo-lt">
+              Sem categoria, a foto aparece só em &ldquo;Todas&rdquo;.
+            </p>
           </div>
 
           <div>

@@ -4,8 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import { ImagemSegura } from "@/components/ui/ImagemSegura";
 import type { Midia } from "@/lib/obra";
 import { formatarData } from "@/lib/format";
+import { CATEGORIAS_FOTO, type CategoriaFoto } from "@/lib/categoriasFoto";
 
-export function FotosSection({ fotos }: { fotos: Midia[] }) {
+export function FotosSection({ fotos: todas }: { fotos: Midia[] }) {
+  const [categoria, setCategoria] = useState<CategoriaFoto | null>(null);
+  const fotos = categoria ? todas.filter((f) => f.categoria === categoria) : todas;
   const [aberta, setAberta] = useState<number | null>(null);
 
   const fechar = useCallback(() => setAberta(null), []);
@@ -43,8 +46,28 @@ export function FotosSection({ fotos }: { fotos: Midia[] }) {
         </h2>
       </div>
 
+      <div className="mb-10 flex flex-wrap gap-2">
+        {[{ id: null, label: "Todas" }, ...CATEGORIAS_FOTO].map((c) => (
+          <button
+            key={c.label}
+            type="button"
+            aria-pressed={categoria === c.id}
+            onClick={() => setCategoria(c.id)}
+            className={`meta border px-3 py-1.5 ${
+              categoria === c.id
+                ? "border-lacre bg-lacre text-ouro"
+                : "border-borda text-chumbo hover:border-lacre"
+            }`}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
       {fotos.length === 0 ? (
-        <p className="meta text-chumbo-lt">Nenhuma foto cadastrada ainda.</p>
+        <p className="meta text-chumbo-lt">
+          {categoria ? "Nenhuma foto nesta categoria ainda." : "Nenhuma foto cadastrada ainda."}
+        </p>
       ) : (
         <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {fotos.map((foto, i) => (
