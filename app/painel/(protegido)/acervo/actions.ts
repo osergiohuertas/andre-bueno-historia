@@ -51,10 +51,9 @@ function validar(dados: ReturnType<typeof lerFormulario>): string | null {
     !dados.periodo ||
     !dados.anoInicio ||
     !dados.excerpt ||
-    !dados.pdfUrl ||
     !dados.corpo
   ) {
-    return "Preencha os campos obrigatórios: título, período, ano de início, excerto, link do PDF e corpo.";
+    return "Preencha os campos obrigatórios: título, período, ano de início, excerto e corpo.";
   }
   return null;
 }
@@ -77,7 +76,7 @@ function montarFrontmatter(
     ...(dados.coordenadas ? { coordenadas: dados.coordenadas } : {}),
     excerpt: dados.excerpt,
     ...(dados.fonte ? { fonte: dados.fonte } : {}),
-    pdfUrl: dados.pdfUrl,
+    ...(dados.pdfUrl ? { pdfUrl: dados.pdfUrl } : {}),
     ...(dados.imagemCapa ? { imagemCapa: dados.imagemCapa } : {}),
     tags: dados.tags,
     publicado: dados.publicado,

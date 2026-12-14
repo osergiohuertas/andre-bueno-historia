@@ -31,7 +31,7 @@ export function AcervoCard({
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="meta text-borda">PDF</span>
+            <span className="meta text-borda">Documento</span>
           </div>
         )}
       </div>

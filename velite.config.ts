@@ -91,7 +91,8 @@ const acervoDocumentos = defineCollection({
       excerpt: s.string(),
       // Fonte/proveniência do documento (arquivo, acervo físico, etc.).
       fonte: s.string().optional(),
-      pdfUrl: s.string(),
+      // Opcional: sem PDF, a página mostra só capa e texto.
+      pdfUrl: s.string().optional(),
       imagemCapa: s.string().optional(),
       tags: s.array(s.string()).default([]),
       publicado: s.boolean().default(false),

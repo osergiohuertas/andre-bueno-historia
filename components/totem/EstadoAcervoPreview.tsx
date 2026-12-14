@@ -5,7 +5,9 @@ export type AcervoPreviewData = {
   slug: string;
   titulo: string;
   excerpt: string;
-  pdfUrl: string;
+  /** PDF do trabalho; sem PDF, a página dele no site. */
+  url: string;
+  temPdf: boolean;
   fonte: string | null;
   imagemCapa: string | null;
   previaTexto: string | null;
@@ -48,7 +50,7 @@ export function EstadoAcervoPreview({
               className="object-cover"
             />
           ) : (
-            <span className="meta text-borda">PDF</span>
+            <span className="meta text-borda">{documento.temPdf ? "PDF" : "Documento"}</span>
           )}
         </div>
 

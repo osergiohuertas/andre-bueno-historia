@@ -200,7 +200,7 @@ export function FormularioAcervo({
       </div>
 
       <div>
-        <p className="meta mb-1 text-chumbo-lt">Documento (PDF)</p>
+        <p className="meta mb-1 text-chumbo-lt">Documento (PDF, opcional)</p>
         <p className="mb-1 font-serif text-xs text-chumbo-lt">
           O arquivo sobe direto pro banco de dados (Supabase Storage) — vira
           o link de download exibido na página pública.
@@ -260,7 +260,7 @@ export function FormularioAcervo({
         )}
         {!pdfUrl && (
           <p className="mt-2 font-serif text-xs text-chumbo-lt">
-            Obrigatório pra publicar.
+            Sem PDF, a página mostra só a capa e o texto.
           </p>
         )}
       </div>
@@ -358,7 +358,7 @@ export function FormularioAcervo({
       <div className="flex items-center gap-4">
         <button
           type="submit"
-          disabled={pendente || !periodo || !pdfUrl}
+          disabled={pendente || !periodo || enviandoPdf || enviandoImagem}
           className="border border-ink bg-ink px-6 py-3 text-ouro transition-colors hover:bg-lacre hover:border-lacre disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span className="meta text-ouro">

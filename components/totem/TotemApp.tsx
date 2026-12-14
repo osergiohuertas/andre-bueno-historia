@@ -246,7 +246,7 @@ export function TotemApp({
             <EstadoAcervoPreview
               documento={estado.documento}
               onContinuarNoCelular={() =>
-                abrirPonteQR({ titulo: estado.documento.titulo, url: estado.documento.pdfUrl })
+                abrirPonteQR({ titulo: estado.documento.titulo, url: estado.documento.url })
               }
               onVoltar={() => irPara({ tipo: "acervo" })}
             />
